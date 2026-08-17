@@ -1,0 +1,108 @@
+# -- Environment & Secrets ------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# -- Python ---------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+MANIFEST
+
+# -- Virtual Environments -------------------------------------------------------
+venv/
+.venv/
+env/
+ENV/
+.venv
+virtualenv/
+
+# -- Package Managers -----------------------------------------------------------
+pip-log.txt
+pip-delete-this-directory.txt
+
+# -- Testing --------------------------------------------------------------------
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+htmlcov/
+.pytest_cache/
+.hypothesis/
+
+# -- Type Checkers & Linters ----------------------------------------------------
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pyright/
+
+# -- Jupyter Notebooks ----------------------------------------------------------
+.ipynb_checkpoints/
+*.ipynb
+
+# -- Vector Store / ChromaDB Persistence ---------------------------------------
+company_vector_store_data/
+resume_vector_store_data/
+chroma_db/
+*.sqlite3
+*.chroma
+
+# -- Uploaded / User Files ------------------------------------------------------
+uploads/
+!uploads/.gitkeep
+
+# -- Company Documents (private/proprietary PDFs) ------------------------------
+company_documents/
+
+# -- Model Cache (HuggingFace, sentence-transformers, etc.) --------------------
+.cache/
+huggingface/
+sentence_transformers/
+
+# -- IDEs & Editors -------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# -- OS-generated --------------------------------------------------------------
+Desktop.ini
+ehthumbs.db
+
+# -- Logs ----------------------------------------------------------------------
+*.log
+logs/
+
+# -- Distribution / Packaging --------------------------------------------------
+*.tar.gz
+*.zip
+*.whl
+
+# -- FastAPI / Uvicorn ----------------------------------------------------------
+.uvicorn_pid
+
+# -- Miscellaneous -------------------------------------------------------------
+*.bak
+*.tmp
