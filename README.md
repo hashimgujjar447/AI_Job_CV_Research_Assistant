@@ -18,19 +18,19 @@
 
 The **AI Job & CV Research Assistant** is a backend API built at the end of the [CampusX LangChain series](https://www.youtube.com/@campusx-official). It demonstrates advanced LangChain concepts applied to a real-world use case:
 
-> Upload your resume (PDF) and ask the AI anything — *"Am I eligible for this Software Engineer role?"*, *"What skills am I missing?"*, *"What does NexusTech Solutions look for in interns?"* — and get grounded, evidence-based answers drawn directly from company documents and your own CV.
+> Upload your resume (PDF) and ask the AI anything — _"Am I eligible for this Software Engineer role?"_, _"What skills am I missing?"_, _"What does NexusTech Solutions look for in interns?"_ — and get grounded, evidence-based answers drawn directly from company documents and your own CV.
 
 ### ✨ Key Features
 
-| Feature | Details |
-|---|---|
-| 🔍 **Dual RAG Pipeline** | Simultaneously retrieves context from company knowledge base & user resume |
-| 📄 **PDF Resume Upload** | Upload any PDF resume via REST API on the first message |
-| 🧠 **Persistent Company KB** | Company policies and JD documents pre-loaded into ChromaDB |
-| ⚡ **MMR Retrieval** | Maximal Marginal Relevance for diverse, non-redundant context |
-| 💬 **Multi-turn Chat** | Maintains conversation history across turns using LangChain messages |
+| Feature                         | Details                                                                       |
+| ------------------------------- | ----------------------------------------------------------------------------- |
+| 🔍 **Dual RAG Pipeline**        | Simultaneously retrieves context from company knowledge base & user resume    |
+| 📄 **PDF Resume Upload**        | Upload any PDF resume via REST API on the first message                       |
+| 🧠 **Persistent Company KB**    | Company policies and JD documents pre-loaded into ChromaDB                    |
+| ⚡ **MMR Retrieval**            | Maximal Marginal Relevance for diverse, non-redundant context                 |
+| 💬 **Multi-turn Chat**          | Maintains conversation history across turns using LangChain messages          |
 | 🏗️ **Structured Output Schema** | Pydantic `JobAnalysis` model with eligibility, matched & missing requirements |
-| 🚀 **FastAPI Backend** | Auto-generated Swagger docs at `/docs` |
+| 🚀 **FastAPI Backend**          | Auto-generated Swagger docs at `/docs`                                        |
 
 ---
 
@@ -185,23 +185,24 @@ Visit **http://127.0.0.1:8000/docs** for the auto-generated Swagger UI.
 
 ### API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/` | Health check |
+| Method | Endpoint    | Description        |
+| ------ | ----------- | ------------------ |
+| `GET`  | `/`         | Health check       |
 | `POST` | `/api/chat` | Main chat endpoint |
 
 ### `/api/chat` — Request Format
 
 This endpoint accepts `multipart/form-data`:
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `query` | `string` | ✅ Always | Your question for the assistant |
-| `file` | `PDF file` | ✅ First turn only | Your resume in PDF format |
+| Field   | Type       | Required           | Description                     |
+| ------- | ---------- | ------------------ | ------------------------------- |
+| `query` | `string`   | ✅ Always          | Your question for the assistant |
+| `file`  | `PDF file` | ✅ First turn only | Your resume in PDF format       |
 
 ### Example with `curl`
 
 **First message (include your resume):**
+
 ```bash
 curl -X POST http://127.0.0.1:8000/api/chat \
   -F "query=Am I a good fit for the Software Engineer role?" \
@@ -209,6 +210,7 @@ curl -X POST http://127.0.0.1:8000/api/chat \
 ```
 
 **Follow-up messages (no file needed):**
+
 ```bash
 curl -X POST http://127.0.0.1:8000/api/chat \
   -F "query=What skills am I missing for this position?"
